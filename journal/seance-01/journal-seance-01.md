@@ -43,7 +43,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse 1 : `meta viewport` indique au noavigateur mobile comment il doit se comporter. Sans cette balise la navigateur mobile se comportera comme il se comporte sur un écran plus large(un ordinateur)
+> Réponse 2 : `thead` et `tbody`doivent être séparer car `thead` est l'en-tête du tableau tandis que `tbody` est le corps. Les deux contenus ne doivent pas être mélanger.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
