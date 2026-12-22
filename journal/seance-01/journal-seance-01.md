@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 20:34 | 1 | Squelette `liste.html` complété(10 tous), 3 équipements saisis, validateur W3C non passé(site actuellement indisponible pour cause d'intrusion dans leur site), remplacé par le validateur de www.freeformatter.com| 3 erreurs au validateur: `<meta charset="fr-FR"` est éronné, <head> dans le <body> n'est pas valide, <section> n'est pas la nalise à mettre sur la ligne 11| Renseignement sur ce que la balise <meta charset=""> prend comme argument et pourquoi. Demande à l'IA:"Quelles est la balise comme <head> dans un <body> et quelles sont souvent les balises qui vont avec? Donne moi leur définition et leur utilisations". Il m'a donné plusieurs balise et j'ai compris lesquels utiliser |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
