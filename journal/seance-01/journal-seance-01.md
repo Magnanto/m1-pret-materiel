@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 |21:18 | 2 | Squelette `formulaire.html`complété(4 trous), teste des labels | Aucune difficulté rencontrée| |
 | 23:10| 3 | Refonte de `liste.html`et de `formulaire.html`en utilisant Bootstrap| Difficulté à naviguer et à assimiler le fonctionnement de Bootstrap, savoir quoi utiliser | Lecture méthodique des documentations et test unitaires des notations Bootstrap|
 | 23:31 | 4 | Capture d'écran comme demandé| Aucune difficulté rencontrée| |
-| | 5 | | | |
+|23:50 | 5 | Réalisation de la page détail| Je ne savais pas sie je devais utiliser une `table` ou autre chose| J'ai décidé d'utiliser un `card` |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -70,18 +70,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) : page navbar de la documentation puis test avec la page HTML.
 - **Apprentissage** (une phrase, avec vos mots) : le `navbar-expand` suivit de la taille par exemple `lg` définit le point de passage vers un humberger.
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 4. Erreurs et corrections
@@ -114,55 +102,58 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> <header>: sert d'en-tête à la page, stock les informations de la page tel que le titre, les fichiers css, les meta,...
+> <nav>: sert à mettre la barre de navigation de la page
+> <fotter>: est le pied de page d'une page
+> <article>: est un article autonome qui a un contenu indépendant
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
-
-> 
+ 
+>  on fait cela pour pouvoir distinguer ces champs pour plutard les réutiliser 
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> à 500px, la page s'adapte pour la taille et prend la forme d'un téléphone/tablette, à 900px c'est l'affichage normale
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> containter limite la largeur de la page tandis que container-fluid ne la limite pas
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Bootstrap est priorité car elle est du CSS mais en framework
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Gain de temps, moins de code, réutilisation plus facile
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Notion de container, utilisation de Bootstrap moins flou
+- **Une notion encore floue** : Bootstrap n'est pas encore intuitif pour moi malgrès mon avancée
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 25%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
+- [x] Pages validées sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-01/` du dépôt public
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
