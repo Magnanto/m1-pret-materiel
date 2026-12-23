@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 |08:46 | 1 | Réalisation de la partie 01, complétion des trous et test de l'init.php| Remplissage difficile(oublie de l'utilisation du PDO)| Avec l'aide de l'IA j'ai rafraichie ma mémoire|
 |09:07 | 2 |Compétion de liste.php et implémentation fonctionnalité pastille de couleur par état, message si équipement vide | Aucune difficulté rentrontrée| |
-| | 3 | | | |
+|22:26 | 3 | Prise en charge de la page formulaire.php| Pris plus de temps que prévu, vitesse d'avancée très lente sans IA| |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Oui c'est le même
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -130,6 +130,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : 
 - **Apprentissage** : Création de requête PDO.
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : 24 minutes
+- **Prompt envoyé** : Explique moi comment faire pour le traitement de données de formulaire en POST avec PHP.
+- **Réponse retenue** : Il m'a bien expliqué comment fonctionne le transfert de données en POST, les méthodes de vérification des données.
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Traitement de formulaire et vérification des données du formulaire
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : 62 minutes
+- **Prompt envoyé** : Comment faire pour mettre les valeurs saisies dans les formulaires après une requete POST?
+- **Réponse retenue** : Il m'a expliqué qu'il fallait créer les champs en vide et les compléter avec les données POST.
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Remplissage de données de champs.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
