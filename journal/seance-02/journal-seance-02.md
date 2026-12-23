@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |09:07 | 2 |Compétion de liste.php et implémentation fonctionnalité pastille de couleur par état, message si équipement vide | Aucune difficulté rentrontrée| |
 |22:26 | 3 | Prise en charge de la page formulaire.php| Pris plus de temps que prévu, vitesse d'avancée très lente sans IA| |
 | 23:26| 4 | Mise à jour de la page detail.php| Toujours aussi lent dans l'implémentation des fonctionnalités| |
-| | 5 | | | |
+| 23:46| 5 | Factorisation du header et du footer| Notion de factorisation oubliée| Demander à l'IA de m'expliquer comment ça fonction sur PHP|
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,11 +55,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 44 lignes sont identiques entre mes pages avant la factorisation. La différence entre `include` et `require` est que `include` même si le fichier n'est pas présent ça donne un warning mais continue d'executer le script mais `require` rend une erreur immédiatement en cas d'absence du fichier. C'est fragile de partgaer des variables car le fonctionnement des pages va dépendre des données qu'ils ont besoin.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse :  
 
 ---
 
@@ -159,6 +159,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : Réponse validée
 - **Vérification effectuée** : 
 - **Apprentissage** : Gestion des réponses
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt** : 139 minutes
+- **Prompt envoyé** : Comment factoriser des pages, en séparant les headers et les footer tout en les gardant dynamique?
+- **Réponse retenue** : Il m'a expliqué comment on sépare les éléments, les appeler dans les pages et ajouter des variables dedans
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Factorisation de code.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
