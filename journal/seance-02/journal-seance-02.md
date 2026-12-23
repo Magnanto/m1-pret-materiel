@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |08:46 | 1 | Réalisation de la partie 01, complétion des trous et test de l'init.php| Remplissage difficile(oublie de l'utilisation du PDO)| Avec l'aide de l'IA j'ai rafraichie ma mémoire|
 |09:07 | 2 |Compétion de liste.php et implémentation fonctionnalité pastille de couleur par état, message si équipement vide | Aucune difficulté rentrontrée| |
 |22:26 | 3 | Prise en charge de la page formulaire.php| Pris plus de temps que prévu, vitesse d'avancée très lente sans IA| |
-| | 4 | | | |
+| 23:26| 4 | Mise à jour de la page detail.php| Toujours aussi lent dans l'implémentation des fonctionnalités| |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -149,6 +149,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : Réponse validée
 - **Vérification effectuée** : 
 - **Apprentissage** : Remplissage de données de champs.
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 4, niveau 2
+- **Essai seul avant le prompt** : 107 minutes
+- **Prompt envoyé** : Comment faire en sorte d'afficher un message d'erreur et renvoie le code HTTP 404?
+- **Réponse retenue** : Il m'a expliqué qu'il fallait utiliser la fonction PHP `http_response_code()` et ajouter un `exit` pour l'affichage du message.
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Gestion des réponses
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
