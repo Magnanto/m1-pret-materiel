@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |22:26 | 3 | Prise en charge de la page formulaire.php| Pris plus de temps que prévu, vitesse d'avancée très lente sans IA| |
 | 23:26| 4 | Mise à jour de la page detail.php| Toujours aussi lent dans l'implémentation des fonctionnalités| |
 | 23:46| 5 | Factorisation du header et du footer| Notion de factorisation oubliée| Demander à l'IA de m'expliquer comment ça fonction sur PHP|
-| | 6 | | | |
+| 00:17| 6 | Execution des tests de failles| Je me suis perdu sur le test de faille XSS| J'ai demandé à l'IA de m'aidé|
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -80,11 +80,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $equipements = $pdo->query("SELECT * FROM equipements WHERE designation = '$q')->fetchAll();
+- **Recherche normale** (valeur saisie et résultat) : "SELECT * FROM equipements WHERE designation = 'Caméra'; résultat Caméra
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : Uncaught PDOException: SQLSTATE[HY000]: General error: 1 unrecognized token: "'1"
+- **Correction appliquée** (copiez la ligne de code) :     $q = $_GET['q'];
+    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation = ?");
+    $stmt->execute([$q]);
+    $equipements = $stmt->fetchAll();
+- **Résultat après correction** : Caméra
 
 ### Expérience B : faille XSS
 

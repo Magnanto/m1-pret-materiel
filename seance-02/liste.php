@@ -1,13 +1,30 @@
 <?php 
 require __DIR__ . '/inc/db.php';
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$equipements = [];
+if(!isset($_GET['q'])){
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+}
+else{
+    $q = $_GET['q'];
+    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation = ?");
+    $stmt->execute([$q]);
+    $equipements = $stmt->fetchAll();
+}
 
 require __DIR__ . '/inc/header.php';
 ?>
     <main>
         <div class=".container-fluid my-4 mx-3">
             <h2>Équipements</h2>
+            <form action="" method="get">
+                <div class="row md-3">
+                    <div class="col-auto">
+                        <input type="text" class="form-control" id="equipement_search" name="q">
+                    </div>
+                    <button class="btn-solid" type="submit">Rechercher</button>
+                </div>
+            </form>
             <?php if(count($equipements) == 0){ ?>
                 <div class="alert theme-warning" role="alert">
                     <p>Aucun équipement</p>
