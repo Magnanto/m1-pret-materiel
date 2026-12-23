@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+|08:46 | 1 | Réalisation de la partie 01, complétion des trous et test de l'init.php| Remplissage difficile(oublie de l'utilisation du PDO)| Avec l'aide de l'IA j'ai rafraichie ma mémoire|
+|09:07 | 2 |Compétion de liste.php et implémentation fonctionnalité pastille de couleur par état, message si équipement vide | Aucune difficulté rentrontrée| |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,11 +43,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : La différence entre le `php init.php`lancer une première fois et une seconde fois est que la première fois ça crée le fichier sqlite mais la deuxième fois elle l'écrase. On ne la versionne pas car elle contient les données et non la structure
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : La différence entre  `<?= ... ?>` et `<?php echo ... ?>` est juste la syntaxe,  `<?= ... ?>` se rapproche plus de l'HTML et est plus facile à utiliser tandis que l'autre utilise echo() qui est une fonction de PHP. On a ajouté `(int)` devant `$eq['id']` car l'id qu'on a besoin doit etre un entier alors que notre `<?= ... ?>` ou `<?php echo ... ?>` rend par défaut des string
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -102,23 +102,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
+- **Partie / niveau** : Partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 10 minutes
+- **Prompt envoyé** : Pour une connexion PDO de SQLite, quelles sont les éléments à connaitre, leur signification?
+- **Réponse retenue** (résumé) : Il m'a résumé très globalement la connexion et m'a expliquer les CRUD en PDO
+- **Réponse rejetée ou modifiée**, avec la raison : Réponse rejeté car elle s'est concentré vers le comment faire des CRUD alors que ce que je voulais comprendre était le fonctionnement de la connexion.
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
 - **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 1, niveau 1
+- **Essai seul avant le prompt** : 10 minutes
+- **Prompt envoyé** : Concentrons nous d'abord sur une connection PDO. Explique moi bien la connexion et quelles sonts les attributs utilisables et leur utilisation.
+- **Réponse retenue** : Il m'a bien expliqué comment faire une connexion PDO, quelles sont les attributs et paramètres qu'on peut utiliser.
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Création d'une connexion PDO.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 1, niveau 1
+- **Essai seul avant le prompt** : 10 minutes
+- **Prompt envoyé** : Comment bien executer une requete PDO?
+- **Réponse retenue** : Il m'a bien expliqué comment faire une requête classique, quels sont les attributs utilisables, comment les utiliser, quand les utiliser, avec quoi les utiliser.
+- **Réponse rejetée ou modifiée** : Réponse validée
+- **Vérification effectuée** : 
+- **Apprentissage** : Création de requête PDO.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
