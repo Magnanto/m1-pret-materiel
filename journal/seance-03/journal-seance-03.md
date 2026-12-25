@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 18:35 | 1 | Configuration routes et correction du parsing des routes| Existance de fonctions, méthodes que je ne connaissais pas| Recherche des fonctions qui sont utiles pour le routages et réalisation de tests pour bien comprendre|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +48,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant le `rtrim` l'URI est le même que le chemin mais après le `rtrim`, sur le chemin, ça enlève le `/`. Si on met `seance-03/`, tous les dossiers et fichiers dans le dossier seront `seance-03/` visibles alors que si on passe `public/`, il ne voit que les fichiers dans ce dossier et va directement dans le  `index.php`.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -95,23 +95,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
+- **Partie / niveau** : Partie 01, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes, bloqué sur le deuxième bloc à compléter
+- **Prompt envoyé** : Dans PHP, comment faire pour changer le comportement d'un chemin?
+- **Réponse retenue (résumé)** : Il m'a donné plusieurs méthodes tel que via .htaccess, via header('Location'), et également via parse_url.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse rejetée. La réponse ne m'a pas montrer ce que je peux faire d'autre avec le parse_url.
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : Notion d'autres méthodes de changement de comportement d'URL
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 01, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes, nouvelle requête après la précédente
+- **Prompt envoyé** : Après avoir utiliser un parse_url sur le chemin, qu'est ce que je peux utiliser d'autres?
+- **Réponse retenue (résumé)** : Il m'a montré ce que fais parse_url, m'a donné d'autres fonctions PHP, m'a expliqué ce qu'ils font avec des explications et des exemples
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : aucune
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à faire des coupages dans les URL, templacement d'éléments dans uene URL.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 01, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
+- **Prompt envoyé** : Comment faire pour que quand on crée un PDO, ça ne soit ouvert qu'une seule fois?
+- **Réponse retenue (résumé)** : Il m'a dit que je pouvais utiliser les méthodes tel que l'utilisation d'une variable static pour le PDO et de vérifier que la variable est null avant de la créer.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à ne pas créer des nouvelles PDO à chaque fois que l'appelle de la fonction connexion() est faite.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
