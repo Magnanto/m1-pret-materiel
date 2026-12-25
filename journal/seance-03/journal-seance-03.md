@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18:35 | 1 | Configuration routes et correction du parsing des routes| Existance de fonctions, méthodes que je ne connaissais pas| Recherche des fonctions qui sont utiles pour le routages et réalisation de tests pour bien comprendre|
-| | 2 | | | |
-| | 3 | | | |
+| 20:12 | 2 | Création de routers pour diriger les pages | Découverte de nouvelles fonctions et méthodes | Regarder dans la documentation, tester les fonctions pour voir leurs comportements|
+| 01:04 | 3 | Migration de l'application | Comprendre la logique derrière l'idée de la migration m'a pris beaucoup de temps | Réalisation de beaucoup de test et pratique d'une réflexion plus longue afin d'éviter d'appeler l'IA et de comprendre ce que je fais avant d'entrer dans le vif du sujet.
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -56,7 +56,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 1 seul fichier est accessible depuis le navigateur. Il contenait la logique métier, le traitement des données, les appels en base, l'affichage.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -152,6 +152,42 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
 - **Vérification effectuée (documentation, test, relecture du code)** : aucune
 - **Apprentissage (une phrase, avec vos mots)** : J'ai compris que ... permets d'alimenter les aguments dont une fonction a besoin si ces arguments se trouvent dans un tableau.
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 03, niveau 02
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
+- **Prompt envoyé** : Que fait les fonctions extract(), ob_start(), ob_get_clean()? Donne des exemples concrets.
+- **Réponse retenue (résumé)** : Il m'a définit les questions, donner des exemples sur chaque fonction, puis donner un exemple globale ou toutes les fonctions sont utilisées.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : aucune
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à utiliser les fonctions extract(), ob_start(), ob_get_clean()
+
+### Échange n° 8
+
+- **Partie / niveau** : Partie 03, niveau 02
+- **Essai seul avant le prompt (durée, résultat)** : 40 minutes
+- **Prompt envoyé** : Sur ça comment faire en sorte que si l'un ne réussie pas ou ne réalise pas l'autre? Et comment savoir que les opérations sont réussites ou non?
+`if(empty($erreurs)){
+            $create = $pdo->prepare("INSERT INTO prets(equipement_id, emprunteur, email, date_sortie, date_retour_prevue,remarques) VALUES(?, ?, ?, ?, ?, ?)");
+            $create->execute([$equipement_id,$emprunteur,$email,$date_sortie,$date_retour,$remarques]);
+            $update = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
+            $update->execute([$equipement_id]);
+        }`
+- **Réponse retenue (résumé)** : Il m'a montré comment faire des transactions avec PHP.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à réaliser des transaction sur PHP.
+
+### Échange n° 9
+
+- **Partie / niveau** : Partie 03, niveau 02
+- **Essai seul avant le prompt (durée, résultat)** : 60 minutes
+- **Prompt envoyé** : Comment récupérer des valeur générées dans une fonction avec méthode POST qui va etre ensuite rediriger vers une méthode en GET avec les données depuis cette dernière.
+- **Réponse retenue (résumé)** : Il m'a dit de créer des sessions PHP où je mets les valeurs des données que je veux passer
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : aucune
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à utiliser les fonctions extract(), ob_start(), ob_get_clean()
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

@@ -1,28 +1,14 @@
-<?php 
-require __DIR__ . '/inc/db.php';
-$pdo = connecter();
-$equipements = [];
-if(!isset($_GET['q'])){
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
-}
-else{
-    $q = $_GET['q'];
-    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation = ?");
-    $stmt->execute([$q]);
-    $equipements = $stmt->fetchAll();
-}
-
-require __DIR__ . '/inc/header.php';
-?>
     <main>
         <div class=".container-fluid my-4 mx-3">
             <h2>Équipements</h2>
-            <form action="" method="get">
-                <div class="row md-3">
-                    <div class="col-auto">
-                        <input type="text" class="form-control" id="equipement_search" name="q">
+            <form action="<?= e(url('equipements')) ?>" method="GET">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6 col-lg-4">
+                        <input type="text" class="form-control" id="equipement_search" placeholder="Rechercher un équipement..." name="q">
                     </div>
-                    <button class="btn-solid" type="submit">Rechercher</button>
+                    <div class="col-auto">
+                        <button class="btn btn-primary" type="submit">Rechercher</button>
+                    </div>
                 </div>
             </form>
             <?php if(count($equipements) == 0){ ?>
@@ -52,14 +38,11 @@ require __DIR__ . '/inc/header.php';
                         <span class="badge text-bg-danger">
                     <?php } ?>
                         <?= e($eq['etat']) ?></span></td>
-                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="<?=e(url('/equipements/' . (int)$eq['id'])) ?>">Voir</a></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-
             </table>
+            
         </div>
     </main>
-<?php 
-    require __DIR__ . '/inc/footer.php';
-?>

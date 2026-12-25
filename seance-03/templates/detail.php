@@ -1,32 +1,12 @@
-<?php 
-    require __DIR__ . '/inc/db.php';
-    $pdo = connecter();
-    $equipement_id = 0;
-    if(isset($_GET['id'])){
-        $equipement_id = $_GET['id'];
-    }
-    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE id = ?");
-    $stmt->execute([$equipement_id]);
-    $equipement = $stmt->fetch(); 
-
-    if(!$equipement){
-        http_response_code(404);
-        exit("Erreur 404: équipement introuvable");
-    }
-
-    $stmt = $pdo->prepare("SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie ASC");
-    $stmt->execute([$equipement_id]);
-    $prets = $stmt->fetchAll(); 
-
-
-    require __DIR__ . '/inc/header.php';
-?>
-
-
             <main>
                 <div>
-                    <p><a href="#" class="mb-3 text-decoration-none theme-inverse underline-offset-2 underline-opacity-20 hover:underline-opacity-100">Retour à la liste</a></p>
+                    <p><a href="<?=e(url('/equipements/')) ?>" class="mb-3 text-decoration-none theme-inverse underline-offset-2 underline-opacity-20 hover:underline-opacity-100">Retour à la liste</a></p>
                 </div>
+                <?php if ($succes){ ?>
+                    <div class="alert alert-success">
+                        <?= e($succes) ?>
+                    </div>
+                <?php } ?>
                 <div class="card">
                 <div class="card-body">
                     <?php if($equipement){ ?>
@@ -47,7 +27,7 @@
                         </div>
                         <!-- <p class="card-text">Salle B12 · acheté en 2023 </p> -->
                         <?php if($equipement['etat']=='Prêté'){ ?>
-                            <a class="btn-primary" href="formulaire.php?equipement=<?= (int)$equipement['id'] ?>">Emprunter</a>
+                            <a class="btn btn-primary" href="<?=e(url('/prets/nouveau/' . $equipement['id'])) ?>">Emprunter</a>
                         <?php }?>
                     </section>
                     <section class="mt-4">
@@ -64,6 +44,3 @@
                 </div>
                 </div>
             </main>
-<?php 
-    require __DIR__ . '/inc/footer.php';
-?>

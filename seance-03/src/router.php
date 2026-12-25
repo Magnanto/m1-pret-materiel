@@ -18,10 +18,10 @@
         }
         
         if($chemin_connu){
-            erreur(405,'Méthode non autorisée pour cette adresse.');
+            erreur(405);
         }
         else{
-            erreur(404,'Page introuvable.');
+            erreur(404);
         }
     }
 ?>

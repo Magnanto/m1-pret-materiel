@@ -10,7 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <body>
-    <div class=".container mx-3">
+    <div class="container mx-3">
         <header>
                 <nav class="navbar sm:navbar-expand bg-1 fg-2">
                     <div class="container-fluid">
@@ -26,10 +26,10 @@
                         <div class="drawer-body">
                             <ul class="navbar-nav">
                                 <li class="nav-item">
-                                    <a class="nav-link" href="index.php">Accueil</a>
+                                    <a class="nav-link" href="<?= e(url('/'))?>">Accueil</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="listes.php">Equipements</a>
+                                    <a class="nav-link" href="<?= e(url('/equipements'))?>">Equipements</a>
                                 </li>
                             </ul>
                         </div>
