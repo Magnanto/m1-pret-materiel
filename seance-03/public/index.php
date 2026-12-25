@@ -1,11 +1,23 @@
 <?php
-    require_once dirname(__DIR__) . "/src/helpers.php";
 
+    require_once dirname(__DIR__) . "/src/helpers.php";
+    require_once dirname(__DIR__) . "/src/router.php";
+    require_once dirname(__DIR__) . "/src/actions.php";
+
+    $routes = require dirname(__DIR__) . "/src/routes.php";
+    
     header('Content-type: text/plain; charset=UTF-8');
 
+    $methode = $_SERVER['REQUEST_METHOD'];
+    $uri = $_SERVER['REQUEST_URI'];
+    $chemin = chemin_courant();
+    $requete = ($_SERVER['QUERY_STRING'] ?? '');
+    
+    repartir($methode, $chemin, $routes);
 
-    echo("Méthode : " . $_SERVER['REQUEST_METHOD'] . "\n");
+    echo("Méthode : " . $methode . "\n");
     echo("URI     : " . $_SERVER['REQUEST_URI'] . "\n");
-    echo("Chemin  : " . chemin_courant() . "\n");
-    echo("Requête : " .($_SERVER['QUERY_STRING'] ?? '') . "\n");
+    echo("Chemin  : " . $chemin . "\n");
+    echo("Requête : " . $requete . "\n");
+
 ?>

@@ -52,7 +52,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur `...` dans `$action(...)` signifie que l'argument qui suit `...` est un tableau et les éléments de ce tableau servent comme argument de la fonction. Il faut distinguer 404 et 405 car 404 sert quand le chemin est vraiment inexistante mais 405 est utilisé pour que quand le chemin existe mais on utilise la mauvais méthode(Par exemple POST au lieu de GET). 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -122,6 +122,36 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
 - **Vérification effectuée (documentation, test, relecture du code)** : test
 - **Apprentissage (une phrase, avec vos mots)** : J'ai appris à ne pas créer des nouvelles PDO à chaque fois que l'appelle de la fonction connexion() est faite.
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 02, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 10 minutes
+- **Prompt envoyé** : Comment ajouter des types dans une url?
+- **Réponse retenue (résumé)** : Il m'a donné un tableau des types et de leur correspondance dans un url(regex)
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à mettre des typages dans une url(regex)
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 02, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes
+- **Prompt envoyé** : Comment appeler une fonction qui gère les routes dans un index PHP?
+- **Réponse retenue (résumé)** : Il m'a montré comment intégrer les fichers et appelé la fonction depuis un fichier routes.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à utiliser ma propre fonction de routes pour gérer les action appelé par rapport aux routes tapé.
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 02, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 30 minutes
+- **Prompt envoyé** : Que veut dire ... dans PHP?
+- **Réponse retenue (résumé)** : Il m'a expliqué que ... permets de décomposer un tableau pour que ses éléments deviennent des arguments pour une fonction
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : aucune
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris que ... permets d'alimenter les aguments dont une fonction a besoin si ces arguments se trouvent dans un tableau.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
