@@ -147,6 +147,14 @@
             erreur(404,"Le prêt demandé est introuvable.");
             return;
         }
+       $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+       $stmt->execute([$pret['equipement_id']]);
+       $equipement = $stmt->fetch();
+
+        if($pret['date_retour_effective']!=null){
+            $message = "Le matériel " . $equipement['designation'] . " a déjà été retourné";
+            erreur(405,$message);
+        }
 
         $update_date = $pdo->prepare("UPDATE prets SET date_retour_effective = ? WHERE id = ?");
         $update_date->execute([$now, $id]);

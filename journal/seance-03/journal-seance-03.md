@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 25/12/2026 18:35 | 1 | Configuration routes et correction du parsing des routes| Existance de fonctions, méthodes que je ne connaissais pas| Recherche des fonctions qui sont utiles pour le routages et réalisation de tests pour bien comprendre|
 | 25/12/2026 20:12 | 2 | Création de routers pour diriger les pages | Découverte de nouvelles fonctions et méthodes | Regarder dans la documentation, tester les fonctions pour voir leurs comportements|
 | 27/12/2026 12:47 | 3 | Migration de l'application | Comprendre la logique derrière l'idée de la migration m'a pris beaucoup de temps | Réalisation de beaucoup de test et pratique d'une réflexion plus longue afin d'éviter d'appeler l'IA et de comprendre ce que je fais avant d'entrer dans le vif du sujet.
-| | | | | |
+| 27/12/2026 18:09 | 4 | Test des requetes http et réctification des erreurs | Aucune difficulté| |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -68,15 +68,531 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Accueil | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+    <main>
+    <h1 class="text-center">Bienvenue dans notre plateforme de prêt de matériel.</h1>
+</main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html>| Conforme|
+| `GET /equipements/` | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Liste | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+        <main>
+        <div class=".container-fluid my-4 mx-3">
+            <h2>Équipements</h2>
+            <form action="/equipements" method="GET">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6 col-lg-4">
+                        <input type="text" class="form-control" id="equipement_search" placeholder="Rechercher un équipement..." name="q">
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-primary" type="submit">Rechercher</button>
+                    </div>
+                </div>
+            </form>
+                        <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                    <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                    <tr>
+                    <td>CA-007</td>
+                    <td>Caméra</td>
+                    <td>                        <span class="badge text-bg-danger">
+                                            En panne</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/4">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>PC-014</td>
+                    <td>Ordinateur portable</td>
+                    <td>                        <span class="badge text-bg-success">
+                                            Disponible</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/2">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>RP-003</td>
+                    <td>Raspberry Pi 4</td>
+                    <td>                        <span class="badge text-bg-warning">
+                                            Prêté</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/3">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>VP-001</td>
+                    <td>Vidéoprojecteur</td>
+                    <td>                        <span class="badge text-bg-warning">
+                                            Prêté</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/1">Voir</a></td>
+                    </tr>
+                                </tbody>
+            </table>
+
+        </div>
+    </main>
+
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html>| Conforme|
+| `GET /equipements/3?q=x` |<!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Détails Raspberry Pi 4 | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+                <main>
+                <div>
+                    <p><a href="/equipements/" class="mb-3 text-decoration-none theme-inverse underline-offset-2 underline-opacity-20 hover:underline-opacity-100">Retour à la liste</a></p>
+                </div>
+                                <div class="card">
+                <div class="card-body">
+                                        <section class="mt-3">
+                        <div class="d-flex justify-content-between
+                            align-items-center mb-2">
+                            <h4 class="card-title mb-0">RP-003 · Raspberry Pi 4</h4>
+                                                            <span class="badge text-bg-warning">
+                                                            Prêté</span>
+                        </div>
+                        <!-- <p class="card-text">Salle B12 · acheté en 2023 </p> -->
+                                                    <a class="btn btn-primary" href="/prets/nouveau/3">Emprunter</a>
+                                            </section>
+                    <section class="mt-4">
+                        <h5>Historique des prêts</h5>
+                                                    <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Tolotra · 2026-12-28                                                                             <form action="/prets/5/retour" method="POST">
+                                            <button type="submit" class="btn btn-warning float-end">Enregistrer le retour</a>
+                                        </form>
+                                                                    </li>
+                            </ul>
+                                            </section>
+                                    </div>
+                </div>
+            </main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html> | Oui |
+| `GET /equipements/999` | Erreur 404: équipement introuvable |Conforme |
+| `GET /equipements/abc` | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Erreur | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+    <main class="container py-5 text-center">
+    <div class="card-body p-5">
+        <h1 class="display-4 text-danger">
+            404        </h1>
+        <h2 class="h4 mb-3">
+            Page introuvable        </h2>
+
+        <a href="/" class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+</main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html> | Conforme |
+| `POST /equipements` | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Liste | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+        <main>
+        <div class=".container-fluid my-4 mx-3">
+            <h2>Équipements</h2>
+            <form action="/equipements" method="GET">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6 col-lg-4">
+                        <input type="text" class="form-control" id="equipement_search" placeholder="Rechercher un équipement..." name="q">
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-primary" type="submit">Rechercher</button>
+                    </div>
+                </div>
+            </form>
+                        <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                    <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                    <tr>
+                    <td>CA-007</td>
+                    <td>Caméra</td>
+                    <td>                        <span class="badge text-bg-danger">
+                                            En panne</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/4">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>PC-014</td>
+                    <td>Ordinateur portable</td>
+                    <td>                        <span class="badge text-bg-success">
+                                            Disponible</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/2">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>RP-003</td>
+                    <td>Raspberry Pi 4</td>
+                    <td>                        <span class="badge text-bg-warning">
+                                            Prêté</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/3">Voir</a></td>
+                    </tr>
+                                    <tr>
+                    <td>VP-001</td>
+                    <td>Vidéoprojecteur</td>
+                    <td>                        <span class="badge text-bg-warning">
+                                            Prêté</span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/equipements/1">Voir</a></td>
+                    </tr>
+                                </tbody>
+            </table>
+
+        </div>
+    </main>
+
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html>|Conforme |
+| `GET /prets/3/retour` |<!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Erreur | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+    <main class="container py-5 text-center">
+    <div class="card-body p-5">
+        <h1 class="display-4 text-danger">
+            405        </h1>
+        <h2 class="h4 mb-3">
+            Méthode non autorisée pour cette adresse.        </h2>
+
+        <a href="/" class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+</main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html> | Conforme|
+| `POST /prets/3/retour` (prêt déjà rendu) | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Erreur | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+    <main class="container py-5 text-center">
+    <div class="card-body p-5">
+        <h1 class="display-4 text-danger">
+            405        </h1>
+        <h2 class="h4 mb-3">
+            Le matériel Ordinateur portable a déjà été retourné        </h2>
+
+        <a href="/" class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+</main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html> | Conforme |
+| `GET /index.php` | <!DOCTYPE html>
+<html lang="fr">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Erreur | Prêt de matériel</title>
+    </head>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <body>
+        <div class="container mx-3">
+            <header>
+                <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="/">
+                            Prêt de matériel
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher le menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/">Accueil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/equipements">Équipements</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+    <main class="container py-5 text-center">
+    <div class="card-body p-5">
+        <h1 class="display-4 text-danger">
+            404        </h1>
+        <h2 class="h4 mb-3">
+            Page introuvable        </h2>
+
+        <a href="/" class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+    </div>
+</main>
+            <footer class="text-center small mt-5 py-3">
+                <p>© 2026 ITUniversity</p>
+            </footer>
+        </div>
+    </body>
+</html> | Conforme|
 
 ---
 
