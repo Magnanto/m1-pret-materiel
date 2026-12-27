@@ -60,7 +60,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Mettre les fichiers importants et sensible en privé. Et le controlleur principal en public. 
 
 ---
 
@@ -598,10 +598,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : l'adresse testé est: `http://localhost:8000/pret.sqlite` et j'ai obtenu un fichier `/pret.sqlite` téléchargé automatiquement.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : Sans la base remis, On a un message d'adresse introuvable.
+- **Explication du risque** : Mettre la base en public est un grand problème de sécurité car tout le monde peut prendre les données de l'application sans passer par une barrière de sécurité.
+- **Règle d'architecture retenue** : Ne mettre que les fichiers qui controlent dans le dossier public.
 
 ---
 

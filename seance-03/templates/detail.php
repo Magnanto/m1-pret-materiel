@@ -26,7 +26,7 @@
                                 <?= e($equipement['etat']) ?></span>
                         </div>
                         <!-- <p class="card-text">Salle B12 · acheté en 2023 </p> -->
-                        <?php if($equipement['etat']=='Prêté'){ ?>
+                        <?php if($equipement['etat']=='Disponible'){ ?>
                             <a class="btn btn-primary" href="<?=e(url('/prets/nouveau/' . $equipement['id'])) ?>">Emprunter</a>
                         <?php }?>
                     </section>
