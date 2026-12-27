@@ -109,7 +109,7 @@
                     throw new RuntimeException("La modification de l'équipement a échoué.");
                 }
                 $pdo->commit();
-                $_SESSION['succes'] = "Votre prêt a été effectué avec succès.";
+                $_SESSION['succes'] = "Votre prêt a été enregistré avec succès.";
                 rediriger('/equipements/'.$equipement_id);
             }
             catch (Throwable $e){

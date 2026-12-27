@@ -41,8 +41,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 25/12/2026 20:12 | 2 | Création de routers pour diriger les pages | Découverte de nouvelles fonctions et méthodes | Regarder dans la documentation, tester les fonctions pour voir leurs comportements|
 | 27/12/2026 12:47 | 3 | Migration de l'application | Comprendre la logique derrière l'idée de la migration m'a pris beaucoup de temps | Réalisation de beaucoup de test et pratique d'une réflexion plus longue afin d'éviter d'appeler l'IA et de comprendre ce que je fais avant d'entrer dans le vif du sujet.
 | 27/12/2026 18:09 | 4 | Test des requetes http et réctification des erreurs | Aucune difficulté| |
-| | 5 | | | |
-| | 6 | | | |
+| 27/12/2026 18:15 | 5 | Vérification caractère si on change l'emplacement de la base vers public/| Aucune difficulté| |
+| 27/12/2026 19:26 | 6 | Ajout message de réussite lors de la création d'un pret| Utilisation des méthodes transactionnelles avec PHP| Avec l'aide de l'IA, j'ai compris comment ça marche et comment faire|
 
 ### Questions posées par le TP
 
@@ -705,8 +705,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : aucune
 - **Apprentissage (une phrase, avec vos mots)** : J'ai appris à utiliser les fonctions extract(), ob_start(), ob_get_clean()
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6. Erreurs et corrections
@@ -721,10 +719,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Utilisation de transactionnels dans la base de données. Si les opérations sont un succès, on met un message dans une session et on redirige vers la page liste. Puis dans la page liste, on appelle la session qu'on met dans une variable, puis on l'éteint.
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Succès
+- **Limites constatées** : Aucune limite
 
 ---
 
@@ -732,36 +730,37 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> le point d'entrée unique est `public/index.php`, il résout le problème de sécurité de l'application, empêche l'ouverture des fichiers .php via le navigateur.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Il est le seul dossier exposé par le serveur car il sert de point d'entrée public de l'application.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `$_SERVER['REQUEST_URI']` contient l'adresse entière appelée sur le navigateur. Pour isoler le chemin, on enlève les éléments après le `/` et/ou le `/`.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> Une erreur 404 est un élément, une url introuvable ou introuvable tandis qu'une erreur 405 est le fait qu'on utilise la mauvaise méthode sur l'url.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` n'envoie pas les données, ne les affiche pas. `ob_get_clean()` récupère les données capturé. ça va afficher les éléments capturés.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
-
+> 1. Les fonctions sont globales, il faudrait les mettre dans des classes.
+> 2. Le traitement de données est aussi globale, il faut faire des fonctions pour les traitements spécifique et non globaliser.
+ 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Utilisation d'actions pour appeler des vue.
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois limites de mon code actuel (pour la séance 4)** :
   1.
   2.
@@ -772,20 +771,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [ x ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [ x ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [ x ] Numéro ETU renseigné en tête de journal
+- [ x ] Journal placé dans `journal/seance-03/` du dépôt public
+- [ x ] Captures dans `journal/seance-03/captures/`
+- [ x ] Sources placées dans `seance-03/`, commits poussés
+- [ x ] Tag `seance-03` créé et poussé
