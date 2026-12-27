@@ -1,5 +1,9 @@
-<?php 
-    const RACINE;
-    const DB_FILE;
-    const NOM_APPLICATION;
+<?php
+
+define('RACINE', dirname(__DIR__));
+
+define('DB_FILE', RACINE . '/data/pret.sqlite');
+
+define('NOM_APPLICATION', 'Gestion des prêts de matériel');
+
 ?>

@@ -37,10 +37,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 18:35 | 1 | Configuration routes et correction du parsing des routes| Existance de fonctions, méthodes que je ne connaissais pas| Recherche des fonctions qui sont utiles pour le routages et réalisation de tests pour bien comprendre|
-| 20:12 | 2 | Création de routers pour diriger les pages | Découverte de nouvelles fonctions et méthodes | Regarder dans la documentation, tester les fonctions pour voir leurs comportements|
-| 01:04 | 3 | Migration de l'application | Comprendre la logique derrière l'idée de la migration m'a pris beaucoup de temps | Réalisation de beaucoup de test et pratique d'une réflexion plus longue afin d'éviter d'appeler l'IA et de comprendre ce que je fais avant d'entrer dans le vif du sujet.
-| | 4 | | | |
+| 25/12/2026 18:35 | 1 | Configuration routes et correction du parsing des routes| Existance de fonctions, méthodes que je ne connaissais pas| Recherche des fonctions qui sont utiles pour le routages et réalisation de tests pour bien comprendre|
+| 25/12/2026 20:12 | 2 | Création de routers pour diriger les pages | Découverte de nouvelles fonctions et méthodes | Regarder dans la documentation, tester les fonctions pour voir leurs comportements|
+| 27/12/2026 12:47 | 3 | Migration de l'application | Comprendre la logique derrière l'idée de la migration m'a pris beaucoup de temps | Réalisation de beaucoup de test et pratique d'une réflexion plus longue afin d'éviter d'appeler l'IA et de comprendre ce que je fais avant d'entrer dans le vif du sujet.
+| | | | | |
 | | 5 | | | |
 | | 6 | | | |
 

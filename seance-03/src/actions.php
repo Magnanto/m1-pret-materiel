@@ -43,7 +43,7 @@
         $succes = $_SESSION['succes'] ?? null;
         unset($_SESSION['succes']);
         $donnees['succes'] = $succes;
-        
+
         $donnees['equipement'] = $equipement;
         $donnees['prets'] = $prets;
 
@@ -136,5 +136,23 @@
 
     function action_retour(int $id): void
     {
-        echo 'action_retour - ID du prêt : ' . $id .  "\n";
+        $pdo = connecter();
+
+        $now = date('Y-m-d');
+        
+        $stmt = $pdo->prepare('SELECT * FROM  prets WHERE id = ?');
+        $stmt->execute([$id]);
+        $pret = $stmt->fetch();
+        if(!$pret){
+            erreur(404,"Le prêt demandé est introuvable.");
+            return;
+        }
+
+        $update_date = $pdo->prepare("UPDATE prets SET date_retour_effective = ? WHERE id = ?");
+        $update_date->execute([$now, $id]);
+
+        $update_etat = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ?");
+        $update_etat->execute([$pret['equipement_id']]);
+
+        rediriger('/equipements/'.$pret['equipement_id']);
     }

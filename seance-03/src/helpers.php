@@ -4,16 +4,10 @@
         return $chemin === '/' ? '/' : rtrim($chemin, '/');
     }
     
-    function erreur(int $code): array{
-        $erreur = [];
-        $erreur['code'] = $code;
-        if($code == 404){
-            $erreur['message'] = 'Page introuvable.';
-        }
-        elseif($code == 405){
-            $erreur['message'] = 'Méthode non autorisée pour cette adresse.';
-        }
-        return $erreur;
+    function erreur(int $code, string $message): void{
+        $donnees['code'] = $code;
+        $donnees['message'] = $message;
+        vue('erreur','Erreur',$donnees);
     }
 
     function e(string $texte): string{
