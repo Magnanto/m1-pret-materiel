@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002605 |
 | **Nom et prénom** | RATENONY Magnanto Tolojanahary |
 | **Date** | 25/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 06:36:44 |
 | **Dépôt public** | https://github.com/Magnanto/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 28/12/2026 |
 | **Système et version de PHP** |  Windows 11, PHP 8.6.1 |
 
 ---
