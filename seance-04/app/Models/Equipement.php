@@ -3,7 +3,8 @@
 
     use App\Core\Database;
 
-    class Equipements{
+    class Equipement{
+
         public static function trouver(int $id): array|false{
             $stmt = Database::connexion()->prepare("SELECT * FROM equipements WHERE id = :id");
             $stmt->execute([':id' => $id]);
@@ -45,6 +46,24 @@
             $stmt = Database::connexion()->prepare("SELECT etat, COUNT(*) AS compte FROM equipements GROUP BY etat");
             $stmt->execute();
             return $stmt->fetchAll();
+        }
+
+        public static function mettre_prete($equipement_id): bool{
+            $update = Database::connexion()->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = :equipement_id");
+            $update->execute([':equipement_id'=>$equipement_id]);
+            if ($update->rowCount() !== 1) {
+                return false;
+            }
+            return true;
+        }
+
+        public static function mettre_dispo($equipement_id): bool{
+            $update = Database::connexion()->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = :equipement_id");
+            $update->execute([':equipement_id'=>$equipement_id]);
+            if ($update->rowCount() !== 1) {
+                return false;
+            }
+            return true;
         }
     }
 

@@ -1,5 +1,5 @@
-<?php require dirname(__DIR__) . '/templates/partials/header.php'; ?>
+<?php require dirname(__DIR__) . '/Views/partials/header.php'; ?>
 
     <?= $contenu ?>
 
-<?php require dirname(__DIR__) . '/templates/partials/footer.php'; ?>
+<?php require dirname(__DIR__) . '/Views/partials/footer.php'; ?>

@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 |28/12/2026 14:14 | 1 | Création des classes `Database.php` et `Equipement.php` et remplissage de ces derniers| aucune | |
 | 28/12/2026 19:43 | 2 | Création de chargeur automatique| Compréhension du concepte de chargeur automatique | Documentation et demande à l'IA pour l'assistance à la compréhension |
-| | 3 | | | |
+| 29/12/2026 07:55 | 3 | Mise en place de l'infrastructure MVC de notre projet, compétion des models, vues, controlleurs | Difficulté dans la création et compréhension de la logique derrière le Request, Router, Controller| Réalisation de plusieurs test et aide niveau documentation sans donnée des codes complets à l'IA|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -55,7 +55,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode `erreur()` du controlleur de base est publique car elle  est utilisée par tous les controlleurs et models pour la gestion des erreurs. 
+> En regroupant la validation dans le modèle, on gagne en espace et on évite les répétitions de code.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -111,6 +112,50 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : test
 - **Apprentissage (une phrase, avec vos mots)** : Création et appel de fichier de test.
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 02, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 1 heure 1 minute
+- **Prompt envoyé** : J'ai déjà fait cette fonction là:
+public static function repartir(): void{
+            $methode = Request::methode();
+            $chemin = Request::chemin();
+
+            $chemin_connu = false;
+
+            foreach($routes as [$methode_route, $motif, $action]){
+                if(preg_match($motif, $chemin, $trouve) !== 1){
+                    continue;
+                }
+                $chemin_connu = true;
+
+                if($methode_route !== $methode){
+                    continue;
+                }
+
+                array_shift($trouve);
+
+                [$classe, $methode] = $action;
+
+                $model = new $classe();
+                $valeur = $mode::$methode(...array_map('intval',$trouve));
+
+                return;
+            }
+            
+            if($chemin_connu){
+                erreur(405,"Méthode non autorisée pour cette adresse.");
+            }
+            else{
+                erreur(404,"Page introuvable");
+            }
+        }
+Mais je ne comprends vraiment pas comment on va entreprendre après pour l'appel de controller après. Est ce que le fait que j'ai appelé la méthode dans le model est correct avant tout?
+
+- **Réponse retenue (résumé)** : Il a dissipé la confusion dans mon raisonnement: que fais le router, le controller et le model
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : Création et appel de fichier de test.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
