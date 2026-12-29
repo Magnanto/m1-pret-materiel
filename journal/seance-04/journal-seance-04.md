@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 28/12/2026 19:43 | 2 | Création de chargeur automatique| Compréhension du concepte de chargeur automatique | Documentation et demande à l'IA pour l'assistance à la compréhension |
 | 29/12/2026 07:55 | 3 | Mise en place de l'infrastructure MVC de notre projet, compétion des models, vues, controlleurs | Difficulté dans la création et compréhension de la logique derrière le Request, Router, Controller| Réalisation de plusieurs test et aide niveau documentation sans donnée des codes complets à l'IA|
 | 29/12/2026 11:54 | 4 | Création de fichier test | Je n'ai jamais créé de script PHP comme tel avant donc je venais d'apprendre de nouvelles notions| Appuie sur les documentations et l'IA |
-| | 5 | | | |
+|29/12/2026 12:20 | 5 | Comparaison application de modification entre la séance 04 et la séance 02 | Auncune difficulté| |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -64,7 +64,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Un seul fichier: le modèle Pret(la fonction valider()). L'effort est minim comparer à avant.
 
 ---
 
@@ -82,7 +82,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 
 - **Même modification dans la séance 2 : fichiers concernés** :
 - **Conclusion sur la séparation des responsabilités** :
 

@@ -56,6 +56,10 @@
             if($this->date_retour_prevue < $this->date_sortie){
                 $erreurs['date'] = "La date de retour doit etre antérieur à la date de sortie de l'équipement";
             }
+            $diff = $date_sortie->diff($date_retour_prevue)->days;
+            if($diff > 14){
+                $erreur['date'] = "Un pret ne peut dépasser 14 jours";
+            }
 
             return $erreurs;
         }
@@ -74,16 +78,12 @@
             $now = date('Y-m-d');
             $pret = Pret::find($pret_id);
             if(!$pret){
-                // erreur(404,"Le prêt demandé est introuvable.");
-                echo("Le prêt demandé est introuvable.");
                 return false;
             }
             $equipement = Equipement::trouver($pret['equipement_id']);
 
             if($pret['date_retour_effective']!=null){
                 $message = "Le matériel " . $equipement['designation'] . " a déjà été retourné";
-                // erreur(405,$message);
-                echo($message); 
                 return false;
             }
 
