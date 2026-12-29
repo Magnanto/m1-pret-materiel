@@ -18,7 +18,8 @@
             }
             $stmt = Database::connexion()->prepare($sql);
             if($recherche != ''){
-                $stmt->execute([':designation' => $designation]);
+                $recherche = "%".$recherche."%";
+                $stmt->execute([':designation' => $recherche]);
             }
             else{
                 $stmt->execute();

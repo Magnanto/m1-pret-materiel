@@ -70,25 +70,30 @@
         }
 
 
-        public static function rendre($pret_id){
+        public static function rendre($pret_id): bool{
             $now = date('Y-m-d');
             $pret = Pret::find($pret_id);
             if(!$pret){
-                erreur(404,"Le prêt demandé est introuvable.");
-                return;
+                // erreur(404,"Le prêt demandé est introuvable.");
+                echo("Le prêt demandé est introuvable.");
+                return false;
             }
-            $equipement = Equipement::trouver($pret_id);
+            $equipement = Equipement::trouver($pret['equipement_id']);
 
             if($pret['date_retour_effective']!=null){
                 $message = "Le matériel " . $equipement['designation'] . " a déjà été retourné";
-                erreur(405,$message);
+                // erreur(405,$message);
+                echo($message); 
+                return false;
             }
 
             $update_date = Database::connexion()->prepare("UPDATE prets SET date_retour_effective = ? WHERE id = ?");
             $update_date->execute([$now, $pret_id]);
             
-            Equipement::mettre_dispo($pret['equipement_id']);
-            
+            if(Equipement::mettre_dispo($pret['equipement_id'])){
+                return true;
+            }
+            return false;
         }
 
     }

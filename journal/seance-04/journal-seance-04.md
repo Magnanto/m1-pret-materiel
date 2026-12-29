@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |28/12/2026 14:14 | 1 | Création des classes `Database.php` et `Equipement.php` et remplissage de ces derniers| aucune | |
 | 28/12/2026 19:43 | 2 | Création de chargeur automatique| Compréhension du concepte de chargeur automatique | Documentation et demande à l'IA pour l'assistance à la compréhension |
 | 29/12/2026 07:55 | 3 | Mise en place de l'infrastructure MVC de notre projet, compétion des models, vues, controlleurs | Difficulté dans la création et compréhension de la logique derrière le Request, Router, Controller| Réalisation de plusieurs test et aide niveau documentation sans donnée des codes complets à l'IA|
-| | 4 | | | |
+| 29/12/2026 11:54 | 4 | Création de fichier test | Je n'ai jamais créé de script PHP comme tel avant donc je venais d'apprendre de nouvelles notions| Appuie sur les documentations et l'IA |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les vues car les tests ne passent pas par le navigateur donc on n'a pas d'aperçu HTML, les routeurs et controlleurs parce qu'on passe directement par les méthodes des modèles.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
