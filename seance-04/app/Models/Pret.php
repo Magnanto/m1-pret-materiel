@@ -11,6 +11,7 @@
         public string $date_sortie;
         public string $date_retour_prevue;
         public string $remarques;
+        public ?string $equipement_designation = null;
 
         public function __construct(int $equipement_id, string $emprunteur, string $email, string $date_sortie, string $date_retour_prevue, string $remarques){
             $this->equipement_id = $equipement_id;
@@ -19,6 +20,12 @@
             $this->date_sortie = $date_sortie;
             $this->date_retour_prevue = $date_retour_prevue;
             $this->remarques = $remarques;
+        }
+
+        public static function findAll(): array|false{
+            $stmt = Database::connexion()->prepare("SELECT * FROM prets");
+            $stmt->execute();
+            return $stmt->fetchAll();
         }
 
         public static function findByEquipement(int $equipement_id): array|false{
@@ -50,13 +57,18 @@
             if($this->date_sortie == null){
                 $erreurs['date_sortie'] = "Le champ date de sortie est obligatoire";
             }
+            
             if($this->date_retour_prevue == null){
                 $erreurs['date_retour'] = "Le champ date de retour est obligatoire";
             }
-            if($this->date_retour_prevue < $this->date_sortie){
+            $date_sortie = new \Datetime($this->date_sortie);
+            $date_retour_prevue = new \Datetime($this->date_retour_prevue);
+            
+            if($date_retour_prevue < $date_sortie){
                 $erreurs['date'] = "La date de retour doit etre antérieur à la date de sortie de l'équipement";
             }
-            $diff = $date_sortie->diff($date_retour_prevue)->days;
+        
+            $diff =$date_sortie->diff($date_retour_prevue)->days;
             if($diff > 14){
                 $erreur['date'] = "Un pret ne peut dépasser 14 jours";
             }
@@ -96,5 +108,16 @@
             return false;
         }
 
+        public static function enRetard(): array|false{
+            $stmt = Database::connexion()->prepare("SELECT * FROM prets WHERE date_sortie < date('now', '-14 days') AND date_retour_effective is null");
+
+            $stmt->execute();
+            $prets = $stmt->fetchAll();
+            foreach($prets as $index => $pret){
+                $prets[$index]['equipement_designation'] = Equipement::trouver($pret['equipement_id'])['designation'];
+            }
+
+            return $prets;
+        }
     }
 ?>

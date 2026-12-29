@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 29/12/2026 07:55 | 3 | Mise en place de l'infrastructure MVC de notre projet, compétion des models, vues, controlleurs | Difficulté dans la création et compréhension de la logique derrière le Request, Router, Controller| Réalisation de plusieurs test et aide niveau documentation sans donnée des codes complets à l'IA|
 | 29/12/2026 11:54 | 4 | Création de fichier test | Je n'ai jamais créé de script PHP comme tel avant donc je venais d'apprendre de nouvelles notions| Appuie sur les documentations et l'IA |
 |29/12/2026 12:20 | 5 | Comparaison application de modification entre la séance 04 et la séance 02 | Auncune difficulté| |
-| | 6 | | | |
+| 29/12/2026 18:52 | 6 | Mise en place fonctionnalité pret en retard| Aucune difficulté| |
 
 ### Questions posées par le TP
 
@@ -72,19 +72,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 1 | |
+| `grep -rn "Database" app/Controllers app/Views` | Aucun affichage | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` |Aucun affichage | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucun affichage| Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Oui | |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : Effectué
 - **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Conclusion sur la séparation des responsabilités** : La séparation des responsabilité facilite et rend plus rapide la modification de code.
 
 ---
 
@@ -158,6 +158,25 @@ Mais je ne comprends vraiment pas comment on va entreprendre après pour l'appel
 - **Apprentissage (une phrase, avec vos mots)** : Création et appel de fichier de test.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 06, niveau 03
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes
+- **Prompt envoyé** : Comment transfomer un string en date?
+- **Réponse retenue (résumé)** : Il m'a dit de crée une date avec la class Datetime de PHP.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à créer des Date à partir de string avec PHP
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 06, niveau 03
+- **Essai seul avant le prompt (durée, résultat)** : 30 minutes
+- **Prompt envoyé** : Comment faire pour faire un calcul de date avec sql.
+- **Réponse retenue (résumé)** : Il m'a montré des fonctions sql, ce qu'ils font, comment les utiliser, et des exemples.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à utiliser des fonctions de date dans sql.
 ---
 
 ## 6. Erreurs et corrections
@@ -172,10 +191,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Ajout fonction enRetard() qui prend les prets avec date de sortie supérieur à date actuel + 1' jours et date de retour effective non renseigné.
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : Aucune
 
 ---
 
@@ -183,36 +202,37 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle sert pour executer des requetes et rassembler des données. La vue sert à afficher les données. Un controlleur sert à prendre les données depuis les modèles, les traiter et rediriger vers la page demandée ou vers une page d'erreur.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> le modèle ne dépend ni de la vue ni du controlleur, la vue dépend du controlleur, le controlleur dépend des vues.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Un chargeur automatique permet d'éviter d'écrire des depends ou des require partout dans les classes. Associer une classe à un fichier permet l'utilisation de la classe partout dans d'autre modeles.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Pour ne pas modifier les données déjà dans la base et voir quelles sont les erreurs dans les méthodes.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode `static` est appellable sans déclarer la classe. ex: la méthode `enRetard()` dans `Pret.php` qu'on peut appeler en faisons `Pret::enRetard()`.
+> Une méthode d'instance est appellable uniquement après déclaration d'une instance de la classe. ex: la méthode insert() dans Pret.php. On doit déclare $pret = new Pret() puis $pret->insert();
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+>
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Création de test et fichier temporaire.
+- **Une notion encore floue** : chargement automatique
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : autoload.php
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
   1.
   2.
@@ -223,20 +243,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☒ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [ x ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [ x ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [ x ] Numéro ETU renseigné en tête de journal
+- [ x ] Journal placé dans `journal/seance-04/` du dépôt public
+- [ x ] Captures dans `journal/seance-04/captures/`
+- [ x ] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

@@ -29,6 +29,9 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="/equipements">Équipements</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/prets/retards">Prêts en retard</a>
+                                </li>
                             </ul>
                         </div>  
                     </div>

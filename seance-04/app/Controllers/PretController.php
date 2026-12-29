@@ -48,5 +48,11 @@
             Pret::rendre($id);
             Controller::rediriger('/equipements/'.$pret['equipement_id']);
         }
+
+        public function enRetard(): void{
+            $prets = Pret::enRetard();
+            $donnees['prets'] = $prets;
+            Controller::vue('retards',"Prêts en retard",$donnees);
+        }
     }
 ?>

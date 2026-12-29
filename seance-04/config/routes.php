@@ -11,5 +11,6 @@ use App\Controllers\PretController;
         ['GET',     '#^/prets/nouveau/(\d+)$#',         [PretController::class, 'formulaire']],
         ['POST',    '#^/prets/nouveau$#',               [PretController::class, 'enregistrer']],
         ['POST',    '#^/prets/(\d+)/retour$#',          [PretController::class, 'retour']],
+        ['GET',    '#^/prets/retards$#',                [PretController::class, 'enRetard']],
     ]
 ?>

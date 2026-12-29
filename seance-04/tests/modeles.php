@@ -95,7 +95,7 @@
         verifier(false,"Il y a erreur pour le Pret(1,'Tolotra','tolotra','2026/12/30','2026/12/31','Test')");
     }
 
-    $pret = new Pret(1,"Tolotra","tolotraratenony@gmail.com","2026/12/30","2026/12/31","Test");
+    $pret = new Pret(1,"Tolotra","tolotraratenony@gmail.com","2026/11/01","2026/11/02","Test");
     $est_insere = $pret->insert();
     if($est_insere){
         verifier(true,"Insertion de Pret(1,'Tolotra','tolotra','2026/12/30','2026/12/31','Test') réussie");
@@ -104,6 +104,7 @@
         $compteur++;
         verifier(false,"Insertion de Pret(1,'Tolotra','tolotra','2026/12/30','2026/12/31','Test') échouée");
     }
+    
     $mettre_prete = Equipement::mettre_prete(1);
     if($mettre_prete){
         verifier(true,"méthode mettre_prete(1) réussie");
@@ -112,6 +113,11 @@
         $compteur++;
         verifier(false,"méthode mettre_prete(1) échouée");
     }
+
+    $prets = Pret::findAll();
+    print_r($prets);
+    $enRetard = Pret::enRetard();
+    echo("\n"."Nombre de pret en retard: ".count($enRetard)."\n");    
 
     $rendre = Pret::rendre(1);
     if($rendre){
@@ -122,6 +128,7 @@
         verifier(false,"méthode rendre(1) échouée");
     }
 
+    
     unlink($db_file);
     if($compteur>0){
         exit(1);
