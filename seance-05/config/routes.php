@@ -1,16 +1,15 @@
 <?php 
-use App\Controllers\AccueilController;
-use App\Controllers\EquipementController;
-use App\Controllers\PretController;
+    use App\Controllers\AccueilController;
+    use App\Controllers\EquipementController;
+    use App\Controllers\PretController;
 
-    return [
-        ['GET',     '#^/$#',                            [AccueilController::class,  'index']],
-        ['GET',     '#^/equipements$#',                 [EquipementController::class,  'liste']],
-        ['GET',     '#^/equipements/(\d+)$#',           [EquipementController::class,  'detail']],
-        ['GET',     '#^/prets/nouveau$#',               [PretController::class, 'formulaire']],
-        ['GET',     '#^/prets/nouveau/(\d+)$#',         [PretController::class, 'formulaire']],
-        ['POST',    '#^/prets/nouveau$#',               [PretController::class, 'enregistrer']],
-        ['POST',    '#^/prets/(\d+)/retour$#',          [PretController::class, 'retour']],
-        ['GET',    '#^/prets/retards$#',                [PretController::class, 'enRetard']],
-    ]
+    Flight::route('GET /', [AccueilController::class,  'index']);
+    Flight::route('GET /equipements', [EquipementController::class,  'liste']);
+    Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class,  'detail']);
+    Flight::route('GET /prets/nouveau', [PretController::class, 'formulaire']);
+    Flight::route('GET /prets/nouveau/@id:[0-9]+', [PretController::class, 'formulaire']);
+    Flight::route('GET /prets/retards', [PretController::class, 'enRetard']);
+    Flight::route('POST /prets/nouveau', [PretController::class, 'enregistrer']);
+    Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']);
+
 ?>

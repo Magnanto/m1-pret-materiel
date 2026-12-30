@@ -1,7 +1,5 @@
 <?php 
-    require __DIR__ . "/../app/Core/Database.php";
-    require __DIR__ . "/../app/Models/Equipement.php";
-    require __DIR__ . "/../app/Models/Pret.php";
+    require __DIR__ . '/..vendor/autoload.php';
 
     use App\Core\Database;
     use App\Models\Equipement;

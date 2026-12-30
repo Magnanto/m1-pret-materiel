@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/config/config.php';
-require RACINE . "/app/autoload.php";
+// require RACINE . "/app/autoload.php";
+require __DIR__ . '/..vendor/autoload.php';
 
 use App\Core\Database;
 

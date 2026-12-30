@@ -1,6 +1,7 @@
 <?php 
     namespace App\Controllers;
 
+    use Flight;
     use App\Models\Equipement;
     use App\Models\Pret;
     use App\Core\Request;
@@ -11,7 +12,12 @@
             $equipements = Equipement::tous();
             $donnees['equipements'] = $equipements;
             $donnees['equipement_id'] = $equipement_id;
-            Controller::vue('formulaire',"Formulaire",$donnees);
+
+            Flight::render('partials/header',['titre' => 'Formulaire'], 'headerContent');
+            Flight::render('formulaire', $donnees, 'contenu');
+            Flight::render('partials/footer',[], 'footerContent');
+            Flight::render('layout',[]);
+            // Controller::vue('formulaire',"Formulaire",$donnees);
         }
 
         public function enregistrer(): void{
@@ -38,7 +44,8 @@
                     }
                     else{
                         $_SESSION['succes'] = "Votre prêt a été enregistré avec succès.";
-                        Controller::rediriger('/equipements/'.$equipement_id);
+                        Flight::redirect('/equipements/'.$equipement_id);
+                        // Controller::rediriger('/equipements/'.$equipement_id);
                     }
                 }
             }
@@ -46,13 +53,19 @@
 
         public function retour(int $id): void{
             Pret::rendre($id);
-            Controller::rediriger('/equipements/'.$pret['equipement_id']);
+            // Controller::rediriger('/equipements/'.$pret['equipement_id']);
+            Flight::redirect('/equipements/'.$pret['equipement_id']);
+            
         }
 
         public function enRetard(): void{
             $prets = Pret::enRetard();
             $donnees['prets'] = $prets;
-            Controller::vue('retards',"Prêts en retard",$donnees);
+            // Controller::vue('retards',"Prêts en retard",$donnees);
+            Flight::render('partials/header',['titre' => 'Prêts en retard'], 'headerContent');
+            Flight::render('retards',$donnees , 'contenu');
+            Flight::render('partials/footer',[], 'footerContent');
+            Flight::render('layout',[]);
         }
     }
 ?>

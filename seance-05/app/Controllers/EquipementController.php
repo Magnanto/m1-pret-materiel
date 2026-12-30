@@ -3,14 +3,21 @@
 
     use App\Models\Equipement;
     use App\Models\Pret;
-
+    use Flight;
     use App\Core\Controller;    
 
     class EquipementController{
         public function liste(): void{
-            $equipements = Equipement::tous();
+            $recherche = trim((string) (Flight::request()->query->q ?? '')); 
+            $equipements = Equipement::tous($recherche);
             $donnees['equipements'] = $equipements;
-            Controller::vue('liste','Liste',$donnees);
+
+            Flight::render('partials/header',['titre' => 'Liste'], 'headerContent');
+            Flight::render('liste', $donnees, 'contenu');
+            Flight::render('partials/footer',[], 'footerContent');
+            Flight::render('layout',[]);
+            // Controller::vue('liste','Liste',$donnees);
+
         }
 
         public function detail(int $id): void{
@@ -29,7 +36,12 @@
             $donnees['equipement'] = $equipement;
             $donnees['prets'] = $prets;
 
-            Controller::vue('detail','Détails'.$equipement['designation'],$donnees);
+            Flight::render('partials/header',['titre' => 'Détails'], 'headerContent');
+            Flight::render('details', $donnees, 'contenu');
+            Flight::render('partials/footer',[], 'footerContent');
+            Flight::render('layout',[]);
+
+            // Controller::vue('detail','Détails'.$equipement['designation'],$donnees);
         }
     }
 ?>

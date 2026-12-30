@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 30/12/2026 22:18 | 1 | Migration routes, controllers, autoload vers Fight | Problème dans l'ancien code et présence erreur silencieuse | Documentation sur l'affichage d'erreur, test |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -46,7 +46,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` sert à voir les versions des dépendances installées et on le versionne pour que quand on execute `composer install`, composer sait quelle version de chaque dépendance il faut installer. La différence entre `composer install` et `composer update` est que le `composer install` installe les dépendances et crée un fichier compose.lock, si le `compose.lock` existe, la prochaine fois qu'il l'execute les dépendances à installer prendrons les versions dans le fichier sinon il crée un `compose.lock`; un `composer update` cherche les dernières versions des dépendances compatible avec l'application et recrée un `compose.lock` avec ces versions des dépendances.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
@@ -91,13 +91,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 01, niveau 01
+- **Essai seul avant le prompt (durée, résultat)** : 01:15:00
+- **Prompt envoyé** : Comment faire pour faire une mise en page avec Flight sachant que j'ai un fichier header et footer.
+- **Réponse retenue (résumé)** : Utilisation de fonctions de rendu Flight 
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : Utilisation de mise en page avec Flight
 
 ### Échange n° 2
 

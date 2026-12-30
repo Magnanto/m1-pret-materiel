@@ -1,12 +1,28 @@
 <?php
+    error_reporting(E_ALL);
+    ini_set('display_errors', '1');
+    ini_set('display_startup_errors', '1');
+    ini_set('log_errors', '1');
+
     session_start();
 
+    require __DIR__ . '/../vendor/autoload.php';
+
+    Flight::set('flight.debug', true);
+    Flight::set('flight.log_errors', true);
+
     require __DIR__ . '/../config/config.php';
-    require RACINE . "/app/autoload.php";
+    
+    require_once RACINE . '/app/helpers.php';
 
-    use App\Core\Request;
-    use App\Core\Router;
+    Flight::set('flight.views.path', RACINE . '/app/Views');
 
-    $routeur = new Router(require RACINE . '/config/routes.php');
-    $routeur->repartir(new Request());
+    require RACINE . "/config/routes.php";
+
+    Flight::start();
+    // use App\Core\Request;
+    // use App\Core\Router;
+
+    // $routeur = new Router(require RACINE . '/config/routes.php');
+    // $routeur->repartir(new Request());
 ?>
