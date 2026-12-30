@@ -234,9 +234,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : autoload.php
 - **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Redirection vers une vue.
+  2. Gestion d'erreur
+  3. Répartion de chemin
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance

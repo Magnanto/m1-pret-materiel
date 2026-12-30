@@ -1,0 +1,12 @@
+{
+    "name": "etu2605/pret-materiel",
+    "authors": [
+        {
+            "name": "Magnanto",
+            "email": "156115764+Magnanto@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}
