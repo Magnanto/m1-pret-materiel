@@ -3,8 +3,7 @@
 
     use App\Models\Equipement;
     use App\Models\Pret;
-    use Flight;
-    use App\Core\Controller;    
+    use Flight; 
 
     class EquipementController{
         public function liste(): void{
@@ -12,15 +11,12 @@
             $equipements = Equipement::tous($recherche);
             $donnees['equipements'] = $equipements;
 
-            Flight::render('partials/header',['titre' => 'Liste'], 'headerContent');
-            Flight::render('liste', $donnees, 'contenu');
-            Flight::render('partials/footer',[], 'footerContent');
-            Flight::render('layout',[]);
-            // Controller::vue('liste','Liste',$donnees);
-
+            afficher('liste', $donnees, 'Liste');
         }
 
         public function detail(int $id): void{
+            $id =(int)$id;
+
             $equipement = Equipement::trouver($id);
             if(!$equipement){
                 erreur("404","Equipement introuvable");
@@ -36,12 +32,7 @@
             $donnees['equipement'] = $equipement;
             $donnees['prets'] = $prets;
 
-            Flight::render('partials/header',['titre' => 'Détails'], 'headerContent');
-            Flight::render('details', $donnees, 'contenu');
-            Flight::render('partials/footer',[], 'footerContent');
-            Flight::render('layout',[]);
-
-            // Controller::vue('detail','Détails'.$equipement['designation'],$donnees);
+            afficher('detail', $donnees, 'Détails');
         }
     }
 ?>

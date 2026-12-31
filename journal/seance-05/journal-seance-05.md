@@ -50,7 +50,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée automatiquement l'objet contrôleur. Quand le paramètre est `int $id` il y a une erreur car fight utilise string et non id. Voici l'erreur affichée `($id) must be of type int, string given`
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -91,7 +91,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : Partie 01, niveau 01
+- **Partie / niveau** : Partie 02, niveau 01
 - **Essai seul avant le prompt (durée, résultat)** : 01:15:00
 - **Prompt envoyé** : Comment faire pour faire une mise en page avec Flight sachant que j'ai un fichier header et footer.
 - **Réponse retenue (résumé)** : Utilisation de fonctions de rendu Flight 
@@ -101,13 +101,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 03, niveau 02
+- **Essai seul avant le prompt (durée, résultat)** : 00:15:00
+- **Prompt envoyé** : J'ai un lien qui envoie des paramètres de type entier dans mon controller, j'utilise Flight pour les routing et actuellement la fonction qui réceptionne les paramètres prend également un string pourtant quand j'essaie d'accéder au lien ça me donne une erreur comme quoi le type des données est un string. Pourquoi?
+- **Réponse retenue (résumé)** : Flight récupère les paramètres sous forme de string donc il faut modifier la fonction pour recevoir un string et le transformer en int après. Mais dans les routes on met les restriction de type afin de garder ces restrictions.
+- **Réponse rejetée ou modifiée, avec la raison** : Réponse approuvée
+- **Vérification effectuée (documentation, test, relecture du code)** : test
+- **Apprentissage (une phrase, avec vos mots)** : Utilisation de lien avec Flight.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
